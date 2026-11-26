@@ -20,7 +20,7 @@ hl.monitor({
 -- =============================================================
 -- Local variables
 -- =============================================================
-local terminal = "wezterm"
+local terminal = "ghostty"
 local fileManager = "nemo"
 local menu = "wofi"
 local editor = "zeditor"
@@ -30,8 +30,10 @@ local directMinecraft = "~/.config/hypr/scripts/run_minecraft.sh"
 -- =============================================================
 -- Environment variables
 -- =============================================================
-hl.env("XCURSOR_SIZE", "6")
-hl.env("HYPRCURSOR_SIZE", "6")
+hl.env("XCURSOR_THEME", "catppuccin-frappe-sky-cursors")
+hl.env("HYPRCURSOR_THEME", "catppuccin-frappe-sky-cursors")
+hl.env("XCURSOR_SIZE", "24")
+hl.env("HYPRCURSOR_SIZE", "24")
 
 -- =============================================================
 -- General config
@@ -84,7 +86,7 @@ hl.config({
         kb_layout = "us",
         kb_variant = "",
         kb_model = "",
-        kb_options = "",
+        kb_options = "compose:prsc",
         kb_rules = "",
         follow_mouse = 1,
         sensitivity = 0,
@@ -289,4 +291,9 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hypridle")
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=Hyprland HYPRLAND_INSTANCE_SIGNATURE")
     hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE")
+end)
+
+-- Start fcitx5 for compose-key sequences (Stamp/PrintScreen -> Multi_key)
+hl.on("hyprland.start", function()
+    hl.exec_cmd("pgrep -x fcitx5 >/dev/null || fcitx5 -d --replace")
 end)
