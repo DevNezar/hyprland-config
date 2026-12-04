@@ -1,4 +1,4 @@
 #!/bin/bash
-kill swaybg
-wallpaper=$(find ~/Other/Wallpapers -type f | shuf -n 1)
-swaybg -i "$wallpaper" -m fill
+pkill -x swaybg
+wallpaper=$(find "$HOME/Other/Wallpapers" -type f | shuf -n 1)
+exec swaybg -i "$wallpaper" -m fill
