@@ -231,18 +231,20 @@ for i = 1, 9 do
 end
 hl.bind("SUPER + 0", hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/go_to_ws.sh 10"))
 
-for i = 1, 3 do
+for i = 1, 9 do
     hl.bind("SUPER + CTRL + " .. i, hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/go_to_env.sh " .. i))
 end
+hl.bind("SUPER + CTRL + 0", hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/go_to_env.sh 10"))
 
 for i = 1, 9 do
     hl.bind("SUPER + SHIFT + " .. i, hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/move_to_ws.sh " .. i))
 end
 hl.bind("SUPER + SHIFT + 0", hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/move_to_ws.sh 10"))
 
-for i = 1, 3 do
+for i = 1, 9 do
     hl.bind("SUPER + SHIFT + CTRL + " .. i, hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/move_to_env.sh " .. i))
 end
+hl.bind("SUPER + SHIFT + CTRL + 0", hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/move_to_env.sh 10"))
 
 -- Zoom
 hl.bind("SUPER + equal", hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/zoom.sh +0.25"), { repeating = true })
