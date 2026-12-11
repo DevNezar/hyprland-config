@@ -22,9 +22,9 @@ hl.monitor({
 -- =============================================================
 local terminal = "ghostty"
 local fileManager = "nemo"
-local menu = "wofi"
+local menu = "~/.local/bin/wofi-theme"
 local editor = "zeditor"
-local minecraftLauncher = "java -jar ~/Downloads/SKlauncher-3.2.18.jar"
+local minecraftLauncher = "freesmlauncher"
 local directMinecraft = "~/.config/hypr/scripts/run_minecraft.sh"
 
 -- =============================================================
@@ -92,6 +92,7 @@ hl.config({
         sensitivity = 0,
         touchpad = {
             natural_scroll = true,
+            disable_while_typing = true,
         },
     },
 })
@@ -148,6 +149,7 @@ hl.device({
 -- =============================================================
 hl.bind("SUPER + Return", hl.dsp.exec_cmd(terminal))
 hl.bind("SUPER + E",      hl.dsp.exec_cmd(fileManager))
+hl.bind("SUPER + D",      hl.dsp.exec_cmd("discord-phoenix"))
 hl.bind("SUPER + SPACE", hl.dsp.exec_cmd(menu .. " --show drun"))
 hl.bind("SUPER + X", hl.dsp.exec_cmd(editor))
 hl.bind("SUPER + K", hl.dsp.exec_cmd(minecraftLauncher))
@@ -205,7 +207,7 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),    { locked = t
 -- =============================================================
 -- Keybinds — utilities
 -- =============================================================
-hl.bind("SUPER + ALT + V", hl.dsp.exec_cmd("cliphist list | wofi --dmenu | cliphist decode | wl-copy"))
+hl.bind("SUPER + ALT + V", hl.dsp.exec_cmd("cliphist list | ~/.local/bin/wofi-theme --dmenu --height 400 | cliphist decode | wl-copy"))
 hl.bind("SUPER + B",       hl.dsp.exec_cmd("pgrep waybar && pkill waybar || waybar &"))
 hl.bind("SUPER + A",       hl.dsp.exec_cmd("grim -g \"$(slurp)\" - | wl-copy --type image/png"))
 hl.bind("SUPER + Z",       hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/random-wallpaper.sh"))
@@ -283,6 +285,7 @@ hl.window_rule({
 -- Autostart
 -- =============================================================
 hl.on("hyprland.start", function()
+    hl.exec_cmd("ksecretd")
     hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
     hl.exec_cmd("mako")
     hl.exec_cmd("$HOME/.config/hypr/scripts/random-wallpaper.sh")
